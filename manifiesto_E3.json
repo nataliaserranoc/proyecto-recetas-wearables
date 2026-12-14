@@ -1,0 +1,51 @@
+{
+  "version_dataset": "182f2bda19c11ac6",
+  "reglas": {
+    "version_codigo": "E3-1.0",
+    "ventana_postactividad_min": 120,
+    "ventana_historia_dias": 7,
+    "actividades": [
+      "caminar",
+      "correr",
+      "bicicleta"
+    ],
+    "corte_utc": "2008-02-01T00:00:00+00:00",
+    "duplicados": "primera aparición por identificador",
+    "proteina": "ProteinContent original sin normalizar"
+  },
+  "sha256_entradas": {
+    "wearable/dispositivos.csv": "60e5896d1d4dfd25c90ff5eee15b768923667377e32b0d06064b70430c26a6ca",
+    "wearable/sesiones.jsonl": "1a56ce13fe9d2f45080d9d170f96ac4d7f8e6c3fe679401861869e4d3c5835a5",
+    "wearable/comidas.csv": "13e4273109e3cfff829f3db24f33771e76a28199e0a959e7772c85322e6c4b19",
+    "foodcom/recipes.parquet": "9f591abe9f8d1c691bbc630b0431ec6613f09fabe93f1789af87a06484aae9fb"
+  },
+  "sha256_dataset": "b2961ef062257f3b74a61838ff18be7a26d16db0d8a097bf7a26bda1bdb49a3d",
+  "filas": 778,
+  "columnas": [
+    "comida_id",
+    "AuthorId",
+    "RecipeId",
+    "actividad_id",
+    "session_id",
+    "fecha_hora",
+    "fecha",
+    "mes",
+    "porciones",
+    "minutos_postactividad",
+    "inicio",
+    "fin",
+    "distancia_km",
+    "calorias",
+    "nombre_receta",
+    "proteina_por_porcion",
+    "tipo",
+    "duracion_sesion_min",
+    "sesiones_previas_7d",
+    "comidas_previas_7d",
+    "hora_local_comida",
+    "dia_utc",
+    "periodo"
+  ],
+  "fin_datos_utc": "2008-02-14T04:59:41+00:00",
+  "pandas": "2.2.3"
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetas después de actividad física</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f6f7;color:#202a33;margin:0;padding:28px;line-height:1.5}
+main{max-width:1040px;margin:auto}h1{font-size:28px;margin-bottom:4px}h2{font-size:19px}
+.filtros{display:flex;gap:20px;flex-wrap:wrap;margin:22px 0}select{padding:9px;font:inherit;border:1px solid #aab5bf;border-radius:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card,section{background:white;border:1px solid #d7dce1;padding:20px;border-radius:7px;margin-bottom:16px}
+.valor{font-size:31px;font-weight:bold;color:#14536b}.nota{font-size:13px;color:#53616c}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ddd}
+.barra{background:#277b91;height:20px;border-radius:3px;margin:3px 0 12px}
+@media(max-width:650px){body{padding:14px}.cards{grid-template-columns:1fr}.valor{font-size:25px}}
+</style></head><body><main>
+<h1>Recetas después de actividad física</h1>
+<p>Comidas registradas hasta dos horas después de caminar, correr o andar en bicicleta.</p>
+<div class="filtros"><label>Período <select id="periodo"><option>Todo el extracto</option><option>Referencia</option><option>Evaluación</option></select></label>
+<label>Actividad <select id="actividad"><option>Todas</option><option>caminar</option><option>correr</option><option>bicicleta</option></select></label></div>
+<div class="cards"><div class="card">Cobertura de comidas<div class="valor" id="cobertura"></div><div class="nota" id="cantidad"></div></div>
+<div class="card">ProteinContent promedio<div class="valor" id="proteina"></div><div class="nota">Valor original del catálogo, sin ponderar por porciones.</div></div>
+<div class="card">Demora promedio<div class="valor" id="demora"></div><div class="nota">Minutos desde el fin de la sesión.</div></div></div>
+<section><h2>Comidas por actividad</h2><div id="barras"></div></section>
+<section><h2>Recetas más registradas</h2><table><thead><tr><th>Receta</th><th>Registros</th></tr></thead><tbody id="ranking"></tbody></table>
+<p class="nota">En empates se ordena por identificador de receta. Las frecuencias bajas limitan la interpretación del ranking.</p></section>
+<section><h2>Comparación temporal</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Indicador</th>
+      <th>Referencia_historica</th>
+      <th>Evaluacion</th>
+      <th>Cambio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Cobertura (%)</td>
+      <td>3.42</td>
+      <td>3.92</td>
+      <td>0.50</td>
+    </tr>
+    <tr>
+      <td>ProteinContent promedio</td>
+      <td>27.41</td>
+      <td>29.75</td>
+      <td>2.35</td>
+    </tr>
+    <tr>
+      <td>Demora promedio (min)</td>
+      <td>53.26</td>
+      <td>54.45</td>
+      <td>1.19</td>
+    </tr>
+  </tbody>
+</table>
+<p class="nota">Referencia anterior al 01-02-2008 UTC. Evaluación desde esa fecha. El promedio histórico constituye la referencia trivial. Los cambios son descriptivos.</p></section>
+<p class="nota">La cobertura divide las comidas posteriores a la actividad elegida entre todas las comidas limpias del período. ProteinContent tiene valores elevados y su interpretación por porción requiere confirmar la definición de origen. Los relojes son sintéticos.</p>
+<p class="nota">Versión del dataset 182f2bda19c11ac6. Corte de datos 2008-02-14T04:59:41+00:00.</p>
+</main><script>
+const datos={"Todo el extracto": {"Todas": {"comidas_postactividad": 778, "total_comidas": 22058, "cobertura_pct": 3.527065010427056, "proteincontent_promedio": 27.984447300771212, "demora_promedio_min": 53.54892887746358, "actividades": {"caminar": 349, "correr": 244, "bicicleta": 185}, "ranking": [{"nombre_receta": "Coconut Custard Pie (Tammy's Blend Pie)", "veces": 2}, {"nombre_receta": "Asian Barbecue Chicken", "veces": 2}, {"nombre_receta": "Kielbasa and Lentil Soup", "veces": 2}, {"nombre_receta": "Simple Cucumbers and Onions", "veces": 2}, {"nombre_receta": "Chicken Breasts Lombardi", "veces": 1}]}, "caminar": {"comidas_postactividad": 349, "total_comidas": 22058, "cobertura_pct": 1.5821924018496691, "proteincontent_promedio": 25.38051575931232, "demora_promedio_min": 53.800143266475644, "actividades": {"caminar": 349}, "ranking": [{"nombre_receta": "Simple Cucumbers and Onions", "veces": 2}, {"nombre_receta": "Mushroom Risotto Patties", "veces": 1}, {"nombre_receta": "Mashed Potato Drop Doughnuts", "veces": 1}, {"nombre_receta": "Sweet Cream Cheese Frosting", "veces": 1}, {"nombre_receta": "Rhubarb Pie", "veces": 1}]}, "correr": {"comidas_postactividad": 244, "total_comidas": 22058, "cobertura_pct": 1.1061746305195395, "proteincontent_promedio": 31.07663934426229, "demora_promedio_min": 52.763729508196725, "actividades": {"correr": 244}, "ranking": [{"nombre_receta": "Kielbasa and Lentil Soup", "veces": 2}, {"nombre_receta": "Barbecued Chicken", "veces": 1}, {"nombre_receta": "Streusel-Topped Pumpkin Pie", "veces": 1}, {"nombre_receta": "Steak and Kidney Pie V", "veces": 1}, {"nombre_receta": "Whole-Berry Cranberry Sauce", "veces": 1}]}, "bicicleta": {"comidas_postactividad": 185, "total_comidas": 22058, "cobertura_pct": 0.8386979780578475, "proteincontent_promedio": 28.818378378378377, "demora_promedio_min": 54.11063063063063, "actividades": {"bicicleta": 185}, "ranking": [{"nombre_receta": "Asian Barbecue Chicken", "veces": 2}, {"nombre_receta": "Chicken Breasts Lombardi", "veces": 1}, {"nombre_receta": "Apple Butter", "veces": 1}, {"nombre_receta": "Spinach-Cheese Puffs", "veces": 1}, {"nombre_receta": "Blue Hawaiian", "veces": 1}]}}, "Referencia": {"Todas": {"comidas_postactividad": 587, "total_comidas": 17181, "cobertura_pct": 3.4165648099644956, "proteincontent_promedio": 27.40851788756388, "demora_promedio_min": 53.2572402044293, "actividades": {"caminar": 267, "correr": 175, "bicicleta": 145}, "ranking": [{"nombre_receta": "Coconut Custard Pie (Tammy's Blend Pie)", "veces": 2}, {"nombre_receta": "Asian Barbecue Chicken", "veces": 2}, {"nombre_receta": "Kielbasa and Lentil Soup", "veces": 2}, {"nombre_receta": "Simple Cucumbers and Onions", "veces": 2}, {"nombre_receta": "Barbecued Chicken", "veces": 1}]}, "caminar": {"comidas_postactividad": 267, "total_comidas": 17181, "cobertura_pct": 1.5540422559804434, "proteincontent_promedio": 25.993258426966293, "demora_promedio_min": 54.09469413233458, "actividades": {"caminar": 267}, "ranking": [{"nombre_receta": "Simple Cucumbers and Onions", "veces": 2}, {"nombre_receta": "Mashed Potato Drop Doughnuts", "veces": 1}, {"nombre_receta": "Sweet Cream Cheese Frosting", "veces": 1}, {"nombre_receta": "Mushroom Stuffed Flank Steak", "veces": 1}, {"nombre_receta": "Stuffed Any Way You Want Hamburgers", "veces": 1}]}, "correr": {"comidas_postactividad": 175, "total_comidas": 17181, "cobertura_pct": 1.0185670217100284, "proteincontent_promedio": 27.621714285714287, "demora_promedio_min": 51.41171428571428, "actividades": {"correr": 175}, "ranking": [{"nombre_receta": "Kielbasa and Lentil Soup", "veces": 2}, {"nombre_receta": "Barbecued Chicken", "veces": 1}, {"nombre_receta": "Whole-Berry Cranberry Sauce", "veces": 1}, {"nombre_receta": "Pete's Scratch Pancakes", "veces": 1}, {"nombre_receta": "Vegan Corn Dogs", "veces": 1}]}, "bicicleta": {"comidas_postactividad": 145, "total_comidas": 17181, "cobertura_pct": 0.8439555322740236, "proteincontent_promedio": 29.757241379310347, "demora_promedio_min": 53.94252873563218, "actividades": {"bicicleta": 145}, "ranking": [{"nombre_receta": "Asian Barbecue Chicken", "veces": 2}, {"nombre_receta": "Apple Butter", "veces": 1}, {"nombre_receta": "Spinach-Cheese Puffs", "veces": 1}, {"nombre_receta": "No Bake Peanut Butter Cookies", "veces": 1}, {"nombre_receta": "Quick Homemade Tomato Soup", "veces": 1}]}}, "Evaluación": {"Todas": {"comidas_postactividad": 191, "total_comidas": 4877, "cobertura_pct": 3.9163420135329097, "proteincontent_promedio": 29.754450261780107, "demora_promedio_min": 54.44537521815008, "actividades": {"caminar": 82, "correr": 69, "bicicleta": 40}, "ranking": [{"nombre_receta": "Chicken Breasts Lombardi", "veces": 1}, {"nombre_receta": "Mushroom Risotto Patties", "veces": 1}, {"nombre_receta": "Streusel-Topped Pumpkin Pie", "veces": 1}, {"nombre_receta": "Steak and Kidney Pie V", "veces": 1}, {"nombre_receta": "Almond-Walnut Baklava", "veces": 1}]}, "caminar": {"comidas_postactividad": 82, "total_comidas": 4877, "cobertura_pct": 1.681361492720935, "proteincontent_promedio": 23.385365853658534, "demora_promedio_min": 52.8410569105691, "actividades": {"caminar": 82}, "ranking": [{"nombre_receta": "Mushroom Risotto Patties", "veces": 1}, {"nombre_receta": "Rhubarb Pie", "veces": 1}, {"nombre_receta": "Coconut-Condensed Milk Cake", "veces": 1}, {"nombre_receta": "Faux Fudge -- Jello Pudding Fudge", "veces": 1}, {"nombre_receta": "Crock Pot Sweet-Sour Chicken", "veces": 1}]}, "correr": {"comidas_postactividad": 69, "total_comidas": 4877, "cobertura_pct": 1.4148041828993234, "proteincontent_promedio": 39.83913043478261, "demora_promedio_min": 56.19275362318841, "actividades": {"correr": 69}, "ranking": [{"nombre_receta": "Streusel-Topped Pumpkin Pie", "veces": 1}, {"nombre_receta": "Steak and Kidney Pie V", "veces": 1}, {"nombre_receta": "Almond-Walnut Baklava", "veces": 1}, {"nombre_receta": "Flavored Seasoned Salt", "veces": 1}, {"nombre_receta": "oreo cream pie", "veces": 1}]}, "bicicleta": {"comidas_postactividad": 40, "total_comidas": 4877, "cobertura_pct": 0.8201763379126512, "proteincontent_promedio": 25.415, "demora_promedio_min": 54.720000000000006, "actividades": {"bicicleta": 40}, "ranking": [{"nombre_receta": "Chicken Breasts Lombardi", "veces": 1}, {"nombre_receta": "Blue Hawaiian", "veces": 1}, {"nombre_receta": "Spicy Mexican Cheesy Rice Casserole", "veces": 1}, {"nombre_receta": "Cinnamon Flop", "veces": 1}, {"nombre_receta": "Turkey and Bean Salad", "veces": 1}]}}};
+const formato=v=>v==null?'Sin datos':Number(v).toLocaleString('es-CL',{maximumFractionDigits:2});
+function actualizar(){
+const d=datos[document.getElementById('periodo').value][document.getElementById('actividad').value];
+document.getElementById('cobertura').textContent=formato(d.cobertura_pct)+' %';
+document.getElementById('cantidad').textContent=d.comidas_postactividad+' de '+d.total_comidas+' comidas';
+document.getElementById('proteina').textContent=formato(d.proteincontent_promedio);
+document.getElementById('demora').textContent=formato(d.demora_promedio_min)+' min';
+const barras=document.getElementById('barras');barras.replaceChildren();
+const maximo=Math.max(1,...Object.values(d.actividades));
+for(const [nombre,n] of Object.entries(d.actividades)){
+ const etiqueta=document.createElement('div');etiqueta.textContent=nombre+' — '+n;
+ const barra=document.createElement('div');barra.className='barra';barra.style.width=(100*n/maximo)+'%';
+ barras.append(etiqueta,barra);
+}
+const cuerpo=document.getElementById('ranking');cuerpo.replaceChildren();
+for(const fila of d.ranking){
+ const tr=document.createElement('tr');
+ for(const texto of [fila.nombre_receta,fila.veces]){const td=document.createElement('td');td.textContent=texto;tr.append(td)}
+ cuerpo.append(tr);
+}}
+document.getElementById('periodo').addEventListener('change',actualizar);
+document.getElementById('actividad').addEventListener('change',actualizar);
+actualizar();
+</script></body></html>
