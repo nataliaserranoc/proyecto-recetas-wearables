@@ -1,0 +1,11 @@
+[project]
+name = "proyecto-recetas-wearables"
+version = "0.1.0"
+description = "Entrega 2 de INF3862: recetas y actividad física"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pandas==2.2.3",
+    "pyarrow==19.0.1",
+    "nbconvert==7.16.6",
+    "ipykernel==6.29.5",
+]
